@@ -1,0 +1,45 @@
+<!DOCTYPE HTML>
+
+<html>
+
+	<head> 
+		<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+		<title> Kishu's project </title>
+	</head>
+
+	<body> 
+		<center><h4 style="color: rgb(117, 5, 42);"><b>Analysis and Detection of Down Syndrome in Children using Various Machine Learning Classification Techniques and Deep Convolutional Neural Networks</b></h4></center>
+		<center><p style="color: rgb(34, 3, 63);">Images of children with down syndrome</p></center>
+		<center>
+		<img src = "{{ url_for('static', filename='images/down_1.jpg') }}"/>
+		<img src = "{{ url_for('static', filename='images/down_2.jpg') }}"/>
+		<img src = "{{ url_for('static', filename='images/down_3.jpg') }}"/>
+		</center>
+
+		<center><p style="color: rgb(34, 3, 63);">Images of children without down syndrome</p></center>
+		<center>
+		<img src = "{{ url_for('static', filename='images/healty_1.jpg') }}"/>
+		<img src = "{{ url_for('static', filename='images/healty_2.jpg') }}"/>
+		<img src = "{{ url_for('static', filename='images/healty_3.jpg') }}"/>
+		</center>
+
+		
+		<br><br>
+		
+		
+		<form action = "{{ url_for('predict') }}" method = "post" enctype = "multipart/form-data">
+			<center>
+			<input type = "file" name = "file">
+			<button type = "submit" class = "btn btn-primary btn-block btn-large">Detect</button>
+			</center>
+			</form>
+		
+		<br><br>
+
+		{{ prediction_text }}
+		
+		
+		
+	</body>
+
+</html>
